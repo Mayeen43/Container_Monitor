@@ -17,7 +17,6 @@ cd docker-container-monitor
 
 ### **1. Overview**
 
-```markdown
 # Docker Container Monitor & Auto-Restart System
 
 A production-ready systemd service that monitors specific Docker containers and automatically restarts them using Docker Compose when they all go down.
