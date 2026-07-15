@@ -1,6 +1,5 @@
 #!/bin/bash
 
-# ================== CONFIGURATION ==================
 CONTAINERS=(
     scm-service-qa
     registration-service-qa
@@ -18,7 +17,7 @@ CONTAINERS=(
 )
 
 OTHER_SCRIPT="/home/mayeen/script/sdc-up.sh"
-# ==================================================
+
 
 TOTAL=${#CONTAINERS[@]}
 

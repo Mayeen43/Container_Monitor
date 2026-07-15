@@ -1,8 +1,6 @@
-**✅ Complete Professional Implementation Guide**
-
 ### Docker Container Monitor & Auto-Restart System
 
-This guide will help you implement a reliable systemd-based solution that automatically restarts your Docker services when all application containers go down (e.g., after server reboot), while ignoring always-running containers like Redis.
+This guide will help you implement a reliable systemd-based solution that automatically restarts your Docker services when all application containers go down (e.g., after server reboot or power outrage), while ignoring always-running containers like Redis.
 
 ---
 
@@ -17,9 +15,7 @@ cd docker-container-monitor
 
 ---
 
-### **1. Create the Files**
-
-#### **File 1: `README.md`**
+### **1. Overview**
 
 ```markdown
 # Docker Container Monitor & Auto-Restart System
@@ -88,11 +84,13 @@ EOF
 ```
 
 **2b. `container-monitor.sh`**
+**Important**: You can customize the script to automatically start the stopped conatiners also. The given scripts checks and starts all containers in the list.
+
 ```bash
 sudo tee /home/mayeen/script/container-monitor.sh > /dev/null <<'EOF'
 #!/bin/bash
 
-# ================== CONFIGURATION ==================
+
 CONTAINERS=(
     scm-service-qa
     registration-service-qa
@@ -110,7 +108,7 @@ CONTAINERS=(
 )
 
 OTHER_SCRIPT="/home/mayeen/script/sdc-up.sh" (sdc-up.sh is the script to up the containers)
-# ==================================================
+
 
 TOTAL=${#CONTAINERS[@]}
 
@@ -141,14 +139,13 @@ sudo chmod +x /home/mayeen/script/sdc-up.sh   # after creating it
 
 #### Step 3: Deploy `sdc-up.sh`
 
-**Important**: Paste your current `sdc-up.sh` content here if you want me to clean it up.  
-For now, here is a **template** you should adapt:
+**Important**: The `sdc-up.sh` script is the script which you use to manually start the containers when the are stopped.
 
 ```bash
 sudo nano /home/mayeen/script/sdc-up.sh
 ```
 
-Then replace its content with a cleaned version (remove unnecessary `sudo`, fix log messages from "down" to "up", etc.).
+Replace its content with a cleaned version.
 
 ---
 
