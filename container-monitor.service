@@ -1,0 +1,19 @@
+[Unit]
+Description=Docker Containers Monitor - Auto Restart on Full Shutdown
+After=docker.service
+Requires=docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/home/mayeen/script
+ExecStart=/home/mayeen/script/container-monitor.sh
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
