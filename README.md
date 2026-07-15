@@ -34,10 +34,10 @@ A production-ready systemd service that monitors specific Docker containers and 
 ### Files Overview
 
 | File                        | Description |
-|----------------------------|-----------|
+|-----------------------------|------------|
 | `container-monitor.service` | Systemd service definition |
 | `container-monitor.sh`      | Main monitoring loop |
-| `sdc-up.sh`                 | Recovery script (brings services up) |
+| `container-up.sh`           | Recovery script (brings services up) |
 
 ---
 
@@ -107,7 +107,7 @@ CONTAINERS=(
     employee-portal-web-main-qa
 )
 
-OTHER_SCRIPT="/home/mayeen/script/sdc-up.sh" (sdc-up.sh is the script to up the containers)
+OTHER_SCRIPT="/home/mayeen/script/container-up.sh" (container-up.sh is the script to up the containers)
 
 
 TOTAL=${#CONTAINERS[@]}
@@ -134,15 +134,15 @@ EOF
 **2c. Make Scripts Executable**
 ```bash
 sudo chmod +x /home/mayeen/script/container-monitor.sh
-sudo chmod +x /home/mayeen/script/sdc-up.sh   # after creating it
+sudo chmod +x /home/mayeen/script/container-up.sh   # after creating it
 ```
 
-#### Step 3: Deploy `sdc-up.sh`
+#### Step 3: Deploy `container-up.sh`
 
-**Important**: The `sdc-up.sh` script is the script which you use to manually start the containers when the are stopped.
+**Important**: The `container-up.sh` script is the script which you use to manually start the containers when the are stopped.
 
 ```bash
-sudo nano /home/mayeen/script/sdc-up.sh
+sudo nano /home/mayeen/script/container-up.sh
 ```
 
 Replace its content with a cleaned version.

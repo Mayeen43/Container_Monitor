@@ -1,5 +1,6 @@
 #!/bin/bash
 
+# List of containers to monitor (your application services only)
 CONTAINERS=(
     scm-service-qa
     registration-service-qa
@@ -13,25 +14,26 @@ CONTAINERS=(
     authentication-service-qa
     accounting-service-qa
     discovery-service-qa
-    eghealth-employee-portal-web-main-qa
+    employee-portal-web-main-qa
 )
 
-OTHER_SCRIPT="/home/mayeen/script/sdc-up.sh"
-
+OTHER_SCRIPT="/home/mayeen/script/container-up.sh"
 
 TOTAL=${#CONTAINERS[@]}
 
-echo "$(date '+%Y-%m-%d %H:%M:%S'): Container monitor started. Checking every 10 minutes."
+echo "$(date): Container monitor started. Checking every 10 minutes."
 
 while true; do
-    filters=$$   (printf -- '--filter name=%s ' "   $${CONTAINERS[@]}")
+    filters=$(printf -- '--filter name=%s ' "${CONTAINERS[@]}")
+
     running_count=$(docker ps $filters --format "{{.Names}}" | wc -l)
+
     not_running=$((TOTAL - running_count))
 
-    echo "$(date '+%Y-%m-%d %H:%M:%S'): $running_count/$TOTAL monitored containers are running ($not_running stopped/exited)."
+    echo "$(date): $running_count/$TOTAL monitored containers are running ($not_running stopped/exited)."
 
     if [ "$running_count" -eq 0 ]; then
-        echo "$(date '+%Y-%m-%d %H:%M:%S'): ALL monitored containers are down! Starting recovery process..."
+        echo "$(date): ALL monitored containers are down! Executing recovery script: $OTHER_SCRIPT"
         bash "$OTHER_SCRIPT"
     fi
 
